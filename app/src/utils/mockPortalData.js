@@ -1,0 +1,71 @@
+export const DEMO_PROGRAMS = [
+    {
+        id: 1,
+        name: 'Electrical Installation',
+        code: 'ELEC-101',
+        duration: '12 months',
+        fee: 'UGX 1,250,000',
+        category: 'Engineering',
+        description: 'Install, maintain, and troubleshoot domestic and industrial electrical systems.',
+        intake: 'January 2027 Intake',
+    },
+    {
+        id: 2,
+        name: 'Construction Masonry',
+        code: 'CONS-204',
+        duration: '9 months',
+        fee: 'UGX 980,000',
+        category: 'Construction',
+        description: 'Build walls, concrete structures, and finishing work with strong site craftsmanship.',
+        intake: 'January 2027 Intake',
+    },
+    {
+        id: 3,
+        name: 'Catering & Hospitality',
+        code: 'HOSP-110',
+        duration: '8 months',
+        fee: 'UGX 870,000',
+        category: 'Hospitality',
+        description: 'Train in food preparation, customer care, event service, and front desk operations.',
+        intake: 'January 2027 Intake',
+    },
+];
+
+export const buildDemoDashboard = (studentNumber = 'VET-2026-0001') => ({
+    student: {
+        user_id: 'demo-user-1',
+        student_number: studentNumber,
+        full_name: 'Aisha Nakato',
+        email: 'aisha.nakato@demoportal.edu',
+        phone_number: '+256700000001',
+        program_name: 'Electrical Installation',
+        academic_year: '2026/2027',
+        current_term: 'Semester 1',
+        registration_status: 'Approved',
+        enrollment_status: 'Enrolled',
+        enrollment_open: true,
+        registration_open: true,
+        profile_photo_data: '',
+        role: 'Student',
+    },
+    program_name: 'Electrical Installation',
+    academic_year: '2026/2027',
+    current_term: 'Semester 1',
+    registration_status: 'Approved',
+    enrollment_status: 'Enrolled',
+    enrollment_open: true,
+    registration_open: true,
+    summary: {
+        pending_applications: 0,
+        active_students: 124,
+        open_terms: 2,
+    },
+});
+
+export const buildDemoCatalog = () => ({
+    programs: DEMO_PROGRAMS,
+    enrollment_message: 'Demo mode is active. Registration is open for the current intake.',
+    registration_open: true,
+    academic_year: '2026/2027',
+    academic_term: 'Semester 1',
+});

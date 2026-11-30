@@ -1,0 +1,1207 @@
+Complete Build Specification — Registration & Enrollment Portal
+This is the full blueprint with every screen, every file, every endpoint, every rule, and every flow. I'll structure it so you can build from it directly.
+
+PART 1 — System Overview
+Scope
+A Registration and Enrollment Portal for a vocational institution. Two roles, two core processes, complete lifecycle from applicant → enrolled student → registered for units.
+
+Roles
+Student (applicant → enrolled → registered)
+
+Admin (setup, review, control windows, view registrations)
+
+Core Processes
+Enrollment — accepted applicant becomes confirmed student
+
+Registration — confirmed student registers for course units per term
+
+Out of Scope (mention as "future subsystems")
+Payment processing (portal only checks clearance flag)
+
+Results & grading
+
+Timetable scheduling
+
+Attendance
+
+Hostel, library, transport
+
+Staff management
+
+Transcripts, graduation
+
+PART 2 — Complete File Structure
+text
+App.js                                          ← UPDATE (register all screens)
+
+src/
+  config/
+    api.js                                      ← exists
+    passwordStrength.js                         ← exists
+
+  components/
+    SystemLogo.js                               ← exists
+    StudentAvatar.js                            ← exists
+    Field.js                                    ← NEW (extract from AdminScreen)
+    PrimaryButton.js                            ← NEW (extract)
+    Feedback.js                                 ← NEW (extract)
+    Tab.js                                      ← NEW (extract)
+    StatusBadge.js                              ← NEW
+    WindowBanner.js                             ← NEW (open/closed window alert)
+    StatusTimeline.js                           ← NEW (application timeline)
+    UnitCard.js                                 ← NEW (selectable unit card)
+    InfoRow.js                                  ← NEW (label/value row)
+    EmptyState.js                               ← NEW
+    LoadingScreen.js                            ← NEW
+    ErrorScreen.js                              ← NEW
+
+  utils/
+    rules.js                                    ← NEW (all business rules)
+    dates.js                                    ← NEW (window status, formatting)
+    api.js                                      ← NEW (centralized fetch wrapper)
+
+  screens/
+    auth/
+      LoginScreen.js                            ← exists
+      RegisterScreen.js                         ← exists (register in App.js)
+      ResetPasswordScreen.js                    ← exists
+      ResetCodeScreen.js                        ← exists (register in App.js)
+
+    student/
+      DashboardScreen.js                        ← REWRITE (active term + alerts)
+      ProgramCatalogScreen.js                   ← ENHANCE (intake + deadline info)
+      ApplicationStatusScreen.js                ← NEW
+      EnrollmentScreen.js                       ← REWRITE (full enrollment flow)
+      RegistrationScreen.js                     ← REWRITE (unit selection)
+      MyUnitsScreen.js                          ← NEW
+      RegistrationSlipScreen.js                 ← NEW
+      ProfileScreen.js                          ← exists (add change password)
+      PaymentsScreen.js                         ← ENHANCE (fee statement view)
+      AnnouncementsScreen.js                    ← NEW
+
+    admin/
+      AdminScreen.js                            ← REWRITE (shell + tabs)
+      AdminDashboard.js                         ← NEW
+      IntakeManagement.js                       ← NEW
+      ApplicationReview.js                      ← NEW
+      ApplicationDetail.js                      ← NEW
+      EnrollmentManagement.js                   ← NEW
+      TermManagement.js                         ← NEW
+      CourseUnitManagement.js                   ← NEW
+      RegistrationView.js                       ← NEW
+      ProgramManagement.js                      ← NEW (extracted)
+      StudentManagement.js                      ← NEW (extracted)
+      AnnouncementManagement.js                 ← NEW
+      SettingsScreen.js                         ← NEW
+PART 3 — Backend API Specification
+AUTH
+text
+POST   /login                      → student login
+POST   /register                   → applicant signup
+POST   /request-password-reset     → send code
+POST   /reset-password             → confirm reset
+ACADEMIC SETUP (Admin)
+text
+GET    /academic-years                    → list years
+POST   /academic-years                    → create year
+PATCH  /academic-years/:id/activate       → set active year
+
+GET    /intakes                           → list intakes
+POST   /intakes                           → create intake
+PATCH  /intakes/:id                       → update intake
+PATCH  /intakes/:id/window                → open/close admission + enrollment windows
+DELETE /intakes/:id                       → delete intake
+GET    /intakes/:id/programmes            → programmes linked to intake
+POST   /intakes/:id/programmes            → link programme to intake
+DELETE /intakes/:id/programmes/:progId    → unlink
+
+GET    /terms                             → list terms
+POST   /terms                             → create term
+PATCH  /terms/:id                         → update term
+PATCH  /terms/:id/window                  → open/close registration window
+PATCH  /terms/:id/activate                → set active term
+DELETE /terms/:id                         → delete term
+
+GET    /programmes/:id/units              → units in programme
+POST   /programmes/:id/units              → create unit
+PATCH  /units/:id                         → update unit
+DELETE /units/:id                         → delete unit
+
+GET    /units/:id/terms                   → terms where unit runs
+POST   /units/:id/terms                   → assign unit to term
+DELETE /units/:id/terms/:termId           → unassign
+
+GET    /units/:id/prerequisites           → prerequisites
+POST   /units/:id/prerequisites           → add prerequisite
+DELETE /units/:id/prerequisites/:preId    → remove prerequisite
+PROGRAMMES (Admin + Student)
+text
+GET    /programs                          → public catalogue (published)
+POST   /admin/programs                    → create programme
+PATCH  /admin/programs/:id/publication    → publish/unpublish
+GET    /admin/programs                    → all programmes
+APPLICATIONS
+text
+POST   /apply                             → student applies
+GET    /applications/my                   → student's applications
+GET    /applications/:id                  → single application detail
+GET    /admin/applications                → all applications (filter)
+PATCH  /admin/applications/:id/decision   → accept/reject/waitlist
+ENROLLMENT
+text
+GET    /enrollments/my                    → student's enrollment
+POST   /enrollments/confirm               → confirm enrollment
+POST   /enrollments/documents             → upload document
+GET    /admin/enrollments                 → all enrollments (filter)
+PATCH  /admin/enrollments/:id/confirm     → admin confirms
+PATCH  /admin/enrollments/:id/cancel      → admin cancels
+PATCH  /admin/enrollments/:id/payment     → update payment clearance
+REGISTRATION
+text
+GET    /terms/active                      → active term
+GET    /terms/active/units                → units available this term
+GET    /registrations/my                  → student's registrations
+POST   /registrations                     → register for units
+DELETE /registrations/:unitId             → drop unit
+GET    /registrations/slip/:termId        → registration slip data
+GET    /admin/registrations               → all registrations
+GET    /admin/registrations/term/:termId  → per term
+ANNOUNCEMENTS
+text
+GET    /announcements                     → list (filtered by role)
+POST   /admin/announcements               → create
+DELETE /admin/announcements/:id           → delete
+DASHBOARD
+text
+GET    /student-dashboard                 → student home data (enhanced)
+GET    /admin/dashboard                   → admin home stats
+PART 4 — Database Schema
+sql
+-- ============ ACADEMIC STRUCTURE ============
+CREATE TABLE academic_years (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(50) NOT NULL,              -- "2025/2026"
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  is_active BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE intakes (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  academic_year_id INT NOT NULL,
+  name VARCHAR(100) NOT NULL,             -- "January 2026 Intake"
+  admission_open_at DATETIME,
+  admission_close_at DATETIME,
+  enrollment_open_at DATETIME,
+  enrollment_close_at DATETIME,
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (academic_year_id) REFERENCES academic_years(id)
+);
+
+CREATE TABLE programme_intakes (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  programme_id INT NOT NULL,
+  intake_id INT NOT NULL,
+  capacity INT DEFAULT 0,
+  is_open BOOLEAN DEFAULT TRUE,
+  UNIQUE KEY (programme_id, intake_id)
+);
+
+CREATE TABLE terms (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  academic_year_id INT NOT NULL,
+  name VARCHAR(50) NOT NULL,              -- "Semester 1"
+  start_date DATE,
+  end_date DATE,
+  registration_open_at DATETIME,
+  registration_close_at DATETIME,
+  late_registration_close_at DATETIME,
+  min_credits INT DEFAULT 9,
+  max_credits INT DEFAULT 21,
+  is_active BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (academic_year_id) REFERENCES academic_years(id)
+);
+
+-- ============ COURSE UNITS ============
+CREATE TABLE course_units (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  programme_id INT NOT NULL,
+  code VARCHAR(20) NOT NULL,              -- "ELEC-101"
+  name VARCHAR(150) NOT NULL,
+  description TEXT,
+  credit_units INT NOT NULL DEFAULT 3,
+  is_core BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY (programme_id, code)
+);
+
+CREATE TABLE unit_terms (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  unit_id INT NOT NULL,
+  term_id INT NOT NULL,
+  UNIQUE KEY (unit_id, term_id)
+);
+
+CREATE TABLE unit_prerequisites (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  unit_id INT NOT NULL,
+  prerequisite_unit_id INT NOT NULL,
+  UNIQUE KEY (unit_id, prerequisite_unit_id)
+);
+
+-- ============ APPLICATIONS ============
+CREATE TABLE applications (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  programme_id INT NOT NULL,
+  intake_id INT,
+  entry_qualification VARCHAR(200),
+  special_notes TEXT,
+  status ENUM('submitted','under_review','accepted','rejected','waitlisted')
+         DEFAULT 'submitted',
+  reviewed_by INT,
+  reviewed_at DATETIME,
+  remarks TEXT,
+  submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ============ ENROLLMENT ============
+CREATE TABLE enrollments (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  application_id INT NOT NULL,
+  programme_id INT NOT NULL,
+  intake_id INT NOT NULL,
+  student_number VARCHAR(30) UNIQUE,       -- generated on confirm
+  status ENUM('pending','confirmed','cancelled') DEFAULT 'pending',
+  confirmed_at DATETIME,
+  payment_status ENUM('unpaid','partial','cleared') DEFAULT 'unpaid',
+  payment_cleared_at DATETIME,
+  payment_cleared_by INT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE enrollment_documents (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  enrollment_id INT NOT NULL,
+  document_type VARCHAR(50),               -- 'national_id','certificate','photo'
+  file_uri TEXT,
+  uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ============ REGISTRATION ============
+CREATE TABLE registrations (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  student_id INT NOT NULL,                 -- user_id
+  term_id INT NOT NULL,
+  unit_id INT NOT NULL,
+  status ENUM('registered','dropped') DEFAULT 'registered',
+  registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  dropped_at DATETIME,
+  UNIQUE KEY (student_id, term_id, unit_id)
+);
+
+-- ============ ANNOUNCEMENTS ============
+CREATE TABLE announcements (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  title VARCHAR(200) NOT NULL,
+  body TEXT NOT NULL,
+  audience ENUM('all','applicants','students','programme') DEFAULT 'all',
+  programme_id INT,
+  created_by INT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ============ AUDIT ============
+CREATE TABLE audit_log (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  actor_id INT,
+  actor_role VARCHAR(20),
+  action VARCHAR(80),
+  entity VARCHAR(50),
+  entity_id INT,
+  details JSON,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+PART 5 — Business Rules (src/utils/rules.js)
+js
+// Window status
+export const windowStatus = (openAt, closeAt) => {
+  if (!openAt || !closeAt) return 'closed';
+  const now = Date.now();
+  if (now < new Date(openAt).getTime()) return 'not_yet_open';
+  if (now > new Date(closeAt).getTime()) return 'closed';
+  return 'open';
+};
+
+// Can student apply?
+export const canApply = (programme, intake) => {
+  if (!programme?.is_published) return { ok: false, reason: 'Programme not published' };
+  if (!intake) return { ok: false, reason: 'No active intake' };
+  const w = windowStatus(intake.admission_open_at, intake.admission_close_at);
+  if (w !== 'open') return { ok: false, reason: `Admission ${w}` };
+  return { ok: true };
+};
+
+// Can student confirm enrollment?
+export const canEnroll = (application, intake) => {
+  if (application?.status !== 'accepted')
+    return { ok: false, reason: 'Application not accepted' };
+  const w = windowStatus(intake.enrollment_open_at, intake.enrollment_close_at);
+  if (w !== 'open') return { ok: false, reason: `Enrollment window ${w}` };
+  return { ok: true };
+};
+
+// Can student register for units?
+export const canRegister = (enrollment, term, payment) => {
+  if (enrollment?.status !== 'confirmed')
+    return { ok: false, reason: 'Not enrolled' };
+  const w = windowStatus(term.registration_open_at, term.registration_close_at);
+  if (w !== 'open') return { ok: false, reason: `Registration window ${w}` };
+  if (payment?.status === 'unpaid')
+    return { ok: false, reason: 'Payment not cleared' };
+  return { ok: true };
+};
+
+// Credit limits
+export const totalCredits = (units) =>
+  units.reduce((sum, u) => sum + (u.credit_units || 0), 0);
+
+export const meetsCreditLimits = (units, term) => {
+  const total = totalCredits(units);
+  if (total < term.min_credits) return { ok: false, reason: `Below minimum (${term.min_credits})` };
+  if (total > term.max_credits) return { ok: false, reason: `Above maximum (${term.max_credits})` };
+  return { ok: true };
+};
+
+// Prerequisites
+export const meetsPrerequisites = (unit, passedUnitIds = []) => {
+  const prereqs = unit.prerequisites || [];
+  const missing = prereqs.filter((p) => !passedUnitIds.includes(p.id));
+  if (missing.length) return { ok: false, reason: `Missing: ${missing.map(m => m.code).join(', ')}`, missing };
+  return { ok: true };
+};
+
+// Duplicate check
+export const hasDuplicate = (unitId, selected) =>
+  selected.some((u) => u.id === unitId);
+PART 6 — Screen Specifications
+🎓 STUDENT SCREENS
+1. DashboardScreen.js (REWRITE)
+Purpose: Home screen with active term, alerts, and quick access.
+
+Sections:
+
+Header — avatar, name, student number (keep)
+
+Active Term Banner — "Semester 1, 2025/2026"
+
+Alert Cards (conditional):
+
+Application accepted → "Confirm your enrollment" → Enrollment
+
+Enrollment window open → "Enrollment closes in X days" → Enrollment
+
+Enrolled but not registered → "Register for units" → Registration
+
+Registration window open → "Registration closes in X days" → Registration
+
+Payment pending → "Fees not cleared" → Payments
+
+Status Card — Application / Enrollment / Registration (3 rows)
+
+Quick Stats — Programme, Year, Term, Credits registered
+
+Services grid — Profile, Registration, Enrollment, Programmes, Payments, Announcements
+
+Sign out
+
+Data: GET /student-dashboard (returns student, application, enrollment, active term, alerts)
+
+2. ApplicationStatusScreen.js (NEW)
+Purpose: Timeline view of the student's application.
+
+Sections:
+
+Header
+
+Timeline (vertical):
+
+✓ Application submitted — date
+
+✓ Under review — date
+
+✓ Accepted / ✗ Rejected / ⏸ Waitlisted — date
+
+✓ Enrollment confirmed — date (if applicable)
+
+Application details — programme, intake, qualification, notes
+
+Admin remarks (if any)
+
+CTA — "Confirm enrollment" (if accepted) or "View programmes" (if rejected)
+
+Data: GET /applications/my
+
+3. EnrollmentScreen.js (REWRITE — Full Flow)
+Purpose: Confirm enrollment after acceptance.
+
+States (render based on state):
+
+State A — No application:
+
+"You have not applied yet. Browse programmes to begin."
+
+[Browse programmes] button
+
+State B — Application pending/rejected:
+
+Status message + [View application] button
+
+State C — Accepted, window not yet open:
+
+"You have been accepted! Enrollment opens [date]."
+
+Countdown
+
+State D — Accepted, window open: ← KEY STATE
+
+"Congratulations! You have been accepted into [Programme]."
+
+Enrollment checklist:
+
+Upload National ID
+
+Upload Certificate
+
+Upload Passport Photo
+
+Accept Terms & Conditions ✓
+
+Document upload buttons (using ImagePicker/DocumentPicker)
+
+[Confirm Enrollment] button (disabled until checklist complete)
+
+State E — Enrolled:
+
+"You are enrolled. Student number: VET-2026-0001"
+
+Programme, intake, term details
+
+Payment status badge
+
+[Register for units] button → Registration
+
+State F — Window closed past deadline:
+
+"Enrollment window has closed. Contact admissions office."
+
+Data: GET /enrollments/my, POST /enrollments/confirm, POST /enrollments/documents
+
+4. RegistrationScreen.js (REWRITE — Unit Selection)
+Purpose: Register for course units in active term.
+
+States:
+
+State A — Not enrolled:
+
+"You must be enrolled first."
+
+[Go to enrollment] button
+
+State B — Enrolled, payment unpaid:
+
+"Payment required before registration."
+
+Show amount, [Contact finance] button
+
+State C — Enrolled, window not open:
+
+"Registration opens [date]."
+
+Countdown
+
+State D — Enrolled, window open: ← KEY STATE
+
+Term banner: "Semester 1, 2025/2026"
+
+Deadline countdown: "Closes in X days"
+
+Core units (locked, auto-selected, shown with lock icon)
+
+Elective units (selectable, checkboxes)
+
+Each unit card shows: code, name, credits, prerequisite status
+
+Credit summary: "Selected 12 of 15-21 credits"
+
+Warnings: prerequisite not met, below min, above max
+
+[Register for selected units] button
+
+State E — Registered:
+
+List of registered units (with credits)
+
+Total credits
+
+[Drop] button per unit (if window open)
+
+[View slip] button → RegistrationSlip
+
+Data: GET /terms/active, GET /terms/active/units, GET /registrations/my, POST /registrations, DELETE /registrations/:unitId
+
+5. MyUnitsScreen.js (NEW)
+Purpose: View all registered units across terms.
+
+Sections:
+
+Term selector (dropdown / chips)
+
+Units list for selected term (code, name, credits, core/elective, status)
+
+Total credits
+
+Status badge: Registered / Dropped
+
+Data: GET /registrations/my
+
+6. RegistrationSlipScreen.js (NEW)
+Purpose: Printable/downloadable proof of registration.
+
+Sections:
+
+Institution logo + name
+
+Student details (name, number, programme)
+
+Term details
+
+Table of registered units (code, name, credits)
+
+Total credits
+
+Date registered
+
+Signature line
+
+[Download] / [Share] button (using expo-print + expo-sharing)
+
+Data: GET /registrations/slip/:termId
+
+7. AnnouncementsScreen.js (NEW)
+Purpose: View announcements from admin.
+
+Sections:
+
+Header
+
+List of announcements (title, date, body, audience badge)
+
+Pull to refresh
+
+Data: GET /announcements
+
+8. ProgramCatalogScreen.js (ENHANCE)
+Add to each card:
+
+Intake name ("January 2026 Intake")
+
+Application deadline ("Apply by 15 Dec 2025")
+
+Duration in terms ("2 semesters")
+
+Fee structure breakdown
+
+Entry requirements
+
+[Apply] disabled if window closed with reason
+
+9. PaymentsScreen.js (ENHANCE)
+Add:
+
+Payment clearance status badge
+
+Fee breakdown (tuition, functional, registration)
+
+Invoice reference (if available)
+
+"Contact finance office" for actual payment
+
+Keep read-only notice
+
+10. ProfileScreen.js (ENHANCE)
+Add:
+
+Change password section
+
+Edit contact details (with admin approval note)
+
+Upload own documents (if enrollment allows)
+
+🛠️ ADMIN SCREENS
+1. AdminScreen.js (REWRITE — Shell)
+Keep:
+
+Admin key entry
+
+Disconnect button
+
+Change:
+
+Replace 3 tabs with a horizontal scrollable tab bar or drawer:
+
+Dashboard
+
+Intakes
+
+Applications
+
+Enrollments
+
+Terms
+
+Units
+
+Programmes
+
+Students
+
+Registrations
+
+Announcements
+
+Settings
+
+Each tab renders a separate component from admin/ folder.
+
+2. AdminDashboard.js (NEW)
+Stats cards:
+
+Total applicants
+
+Pending applications
+
+Accepted students
+
+Enrolled students
+
+Active intakes
+
+Active term
+
+Registrations this term
+
+Unpaid students
+
+Quick actions:
+
+Open/close windows
+
+Review applications
+
+Create announcement
+
+Data: GET /admin/dashboard
+
+3. IntakeManagement.js (NEW)
+List intakes with:
+
+Name, academic year
+
+Admission window (dates + status badge)
+
+Enrollment window (dates + status badge)
+
+Programme count
+
+Active toggle
+
+Actions:
+
+Create intake (form: name, year, windows)
+
+Edit intake
+
+Delete intake
+
+Link programmes (multi-select)
+
+Open/close windows (date pickers)
+
+Data: GET/POST/PATCH/DELETE /intakes
+
+4. ApplicationReview.js (NEW)
+List applications with filters:
+
+Filter by programme, intake, status
+
+Sort by date
+
+Each row:
+
+Applicant name, email, phone
+
+Programme, intake
+
+Submitted date
+
+Status badge
+
+Actions:
+
+Tap → ApplicationDetail
+
+Bulk accept/reject
+
+Data: GET /admin/applications
+
+5. ApplicationDetail.js (NEW)
+Shows:
+
+Applicant profile (all fields)
+
+Programme applied for
+
+Entry qualification
+
+Special notes
+
+Uploaded documents (view/download)
+
+Application timeline
+
+Actions:
+
+[Accept] / [Reject] / [Waitlist] with remarks
+
+On accept → creates enrollment record (status: pending)
+
+On accept → sends notification (future)
+
+Data: GET /applications/:id, PATCH /admin/applications/:id/decision
+
+6. EnrollmentManagement.js (NEW)
+List enrollments with filters:
+
+By intake, programme, status, payment status
+
+Each row:
+
+Student number, name
+
+Programme, intake
+
+Enrollment status (pending/confirmed/cancelled)
+
+Payment status (unpaid/partial/cleared)
+
+Actions:
+
+Confirm enrollment (admin override)
+
+Cancel enrollment
+
+Update payment status (manual — since finance is out of scope)
+
+View documents
+
+Bulk confirm
+
+Data: GET /admin/enrollments, PATCH /admin/enrollments/:id/*
+
+7. TermManagement.js (NEW)
+List terms with:
+
+Name, academic year
+
+Start/end dates
+
+Registration window (dates + status)
+
+Min/max credits
+
+Active badge
+
+Actions:
+
+Create term
+
+Edit term
+
+Open/close registration window (date pickers)
+
+Set as active term
+
+Delete term
+
+Data: GET/POST/PATCH/DELETE /terms
+
+8. CourseUnitManagement.js (NEW)
+Two views:
+
+View A — Units per programme:
+
+Select programme
+
+List units (code, name, credits, core/elective)
+
+Create unit form
+
+Edit/delete unit
+
+View B — Units per term:
+
+Select term
+
+List units assigned to that term
+
+Assign unit to term (multi-select)
+
+Unassign unit
+
+Set prerequisites per unit
+
+Data: GET /programmes/:id/units, POST /units, POST /units/:id/terms, POST /units/:id/prerequisites
+
+9. RegistrationView.js (NEW)
+View registrations with filters:
+
+By term, programme, unit, student
+
+Each row:
+
+Student name, number
+
+Unit registered
+
+Date
+
+Status (registered/dropped)
+
+Actions:
+
+Drop a unit on behalf of student
+
+Export list (future)
+
+Data: GET /admin/registrations
+
+10. ProgramManagement.js (EXTRACT from AdminScreen)
+Keep existing programme list + create + publish toggle.
+
+11. StudentManagement.js (EXTRACT from AdminScreen)
+Keep existing student directory + create + edit + photo.
+
+12. AnnouncementManagement.js (NEW)
+Create announcement:
+
+Title
+
+Body
+
+Audience (all, applicants, students, programme)
+
+Programme (if audience = programme)
+
+List announcements:
+
+Title, date, audience
+
+Delete button
+
+Data: GET/POST/DELETE /admin/announcements
+
+13. SettingsScreen.js (NEW)
+System settings:
+
+Active academic year
+
+Active term
+
+Active intake
+
+Default min/max credits
+
+Registration policy (pay-first toggle)
+
+Enrollment policy (auto-confirm toggle)
+
+Data: GET/PATCH /settings
+
+PART 7 — Shared Components Spec
+Field.js
+Reusable text input with label. Already exists inside AdminScreen — extract.
+
+PrimaryButton.js
+Green button with label + arrow icon. Extract from AdminScreen.
+
+Feedback.js
+Success/error message banner. Extract from AdminScreen.
+
+Tab.js
+Tab button. Extract from AdminScreen.
+
+StatusBadge.js (NEW)
+jsx
+<StatusBadge status="accepted" />   // green
+<StatusBadge status="pending" />    // amber
+<StatusBadge status="rejected" />   // red
+<StatusBadge status="open" />       // green
+<StatusBadge status="closed" />     // gray
+Maps status strings to color + icon.
+
+WindowBanner.js (NEW)
+jsx
+<WindowBanner
+  title="Enrollment Window"
+  opensAt="2026-01-05T08:00:00"
+  closesAt="2026-01-20T23:59:59"
+/>
+Shows: "Opens in 3 days" / "Open — closes in 5 days" / "Closed on [date]" with color coding.
+
+StatusTimeline.js (NEW)
+jsx
+<StatusTimeline steps={[
+  { label: 'Application submitted', date: '...', done: true },
+  { label: 'Under review', date: '...', done: true },
+  { label: 'Accepted', date: '...', done: true },
+  { label: 'Enrolled', date: null, done: false },
+]} />
+UnitCard.js (NEW)
+jsx
+<UnitCard
+  unit={unit}
+  selected={boolean}
+  selectable={boolean}
+  onToggle={fn}
+  prerequisiteWarning={string}
+/>
+Shows code, name, credits, lock icon for core, checkbox for electives.
+
+InfoRow.js (NEW)
+jsx
+<InfoRow icon="school-outline" label="Programme" value="Electrical Installation" last />
+EmptyState.js (NEW)
+jsx
+<EmptyState icon="albums-outline" title="No items" message="..." />
+LoadingScreen.js (NEW)
+Full-screen spinner.
+
+ErrorScreen.js (NEW)
+Full-screen error with retry button.
+
+PART 8 — App.js Update
+jsx
+// App.js
+<Stack.Navigator initialRouteName="Login" screenOptions={{ headerShown: false }}>
+  {/* Auth */}
+  <Stack.Screen name="Login" component={LoginScreen} />
+  <Stack.Screen name="Register" component={RegisterScreen} />
+  <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
+  <Stack.Screen name="ResetCode" component={ResetCodeScreen} />
+
+  {/* Student */}
+  <Stack.Screen name="Dashboard" component={DashboardScreen} />
+  <Stack.Screen name="ProgramCatalog" component={ProgramCatalogScreen} />
+  <Stack.Screen name="ApplicationStatus" component={ApplicationStatusScreen} />
+  <Stack.Screen name="Enrollment" component={EnrollmentScreen} />
+  <Stack.Screen name="Registration" component={RegistrationScreen} />
+  <Stack.Screen name="MyUnits" component={MyUnitsScreen} />
+  <Stack.Screen name="RegistrationSlip" component={RegistrationSlipScreen} />
+  <Stack.Screen name="Profile" component={ProfileScreen} />
+  <Stack.Screen name="Payments" component={PaymentsScreen} />
+  <Stack.Screen name="Announcements" component={AnnouncementsScreen} />
+
+  {/* Admin */}
+  <Stack.Screen name="Admin" component={AdminScreen} />
+</Stack.Navigator>
+PART 9 — Complete Flow Chains
+A. Applicant → Student
+text
+1. Admin creates academic year + intake
+2. Admin links programmes to intake
+3. Admin opens admission window
+4. Student registers account → Login
+5. Student browses ProgramCatalog → applies
+6. Application stored (status: submitted)
+7. Admin reviews → accepts
+8. Application status: accepted
+9. Admin opens enrollment window
+10. Student opens EnrollmentScreen → uploads docs → confirms
+11. System generates student number
+12. Enrollment status: confirmed
+13. Student becomes a student
+B. Student → Registered
+text
+1. Admin creates term + activates
+2. Admin creates units + assigns to term
+3. Admin opens registration window
+4. Admin marks student payment as cleared
+5. Student opens RegistrationScreen
+6. System shows available units
+7. Student selects units (core locked, electives chosen)
+8. System validates credits + prerequisites
+9. Student taps Register → POST /registrations
+10. Registered units stored
+11. Student views slip
+C. Drop Unit
+text
+1. Student opens RegistrationScreen (or MyUnits)
+2. Selects a registered unit
+3. Taps Drop (only if window open)
+4. DELETE /registrations/:unitId
+5. Status: dropped
+6. Credits recalculated
+PART 10 — Rule Enforcement Matrix
+Action	Gate 1	Gate 2	Gate 3	Gate 4
+Apply	Programme published	Intake active	Admission window open	No duplicate application
+Confirm enrollment	Application accepted	Enrollment window open	All docs uploaded	T&C accepted
+Register units	Enrollment confirmed	Registration window open	Payment cleared	Credits + prereqs OK
+Drop unit	Registration window open	Unit not core	—	—
+Admin accept	Application submitted	—	—	—
+Admin open window	Valid dates	—	—	—
+PART 11 — Build Order (4 Weeks)
+Week 1 — Foundation
+Day 1–2: Add backend tables (academic_years, intakes, terms, units, unit_terms, prereqs)
+
+Day 3–4: Build intake + term CRUD endpoints
+
+Day 5: Build unit CRUD + term assignment endpoints
+
+Day 6–7: Build rules.js + date utils + api wrapper + shared components
+
+Week 2 — Enrollment
+Day 1: Build enrollment + document endpoints
+
+Day 2: Rewrite EnrollmentScreen (all states)
+
+Day 3: Build EnrollmentManagement (admin)
+
+Day 4: Build IntakeManagement (admin)
+
+Day 5: Build ApplicationReview + ApplicationDetail (admin)
+
+Day 6: Build ApplicationStatusScreen (student)
+
+Day 7: Test full apply → accept → enroll flow
+
+Week 3 — Registration
+Day 1: Build registration endpoints (terms/active/units, POST, DELETE)
+
+Day 2: Rewrite RegistrationScreen (all states)
+
+Day 3: Build MyUnitsScreen + RegistrationSlipScreen
+
+Day 4: Build TermManagement (admin)
+
+Day 5: Build CourseUnitManagement (admin)
+
+Day 6: Build RegistrationView (admin)
+
+Day 7: Test full enroll → register → drop flow
+
+Week 4 — Polish
+Day 1: Rewrite DashboardScreen with alerts
+
+Day 2: Build AdminDashboard + announcements
+
+Day 3: Enhance ProgramCatalog + Payments + Profile
+
+Day 4: Split AdminScreen into tabs + subcomponents
+
+Day 5: App.js update + navigation audit
+
+Day 6: End-to-end testing
+
+Day 7: Bug fixes + documentation
+
+PART 12 — Testing Checklist
+Enrollment Flow
+□ Cannot apply outside admission window
+□ Cannot apply to unpublished programme
+□ Cannot confirm enrollment before acceptance
+□ Cannot confirm enrollment outside window
+□ Cannot confirm without documents
+□ Cannot confirm without T&C
+□ Student number generated on confirm
+□ Enrollment status transitions correctly
+Registration Flow
+□ Cannot register without enrollment
+□ Cannot register outside window
+□ Cannot register with unpaid fees
+□ Cannot exceed max credits
+□ Cannot go below min credits
+□ Cannot register unit twice
+□ Cannot register without prerequisites
+□ Core units auto-included
+□ Drop works within window
+□ Drop blocked after window
+□ Credit total updates live
+Admin Flow
+□ Can create intakes
+□ Can link programmes to intake
+□ Can open/close windows
+□ Can review applications
+□ Can accept/reject/waitlist
+□ Can confirm/cancel enrollments
+□ Can update payment status
+□ Can create terms
+□ Can activate term
+□ Can create units
+□ Can assign units to term
+□ Can set prerequisites
+□ Can view registrations
+PART 13 — What to Put in Your Report
+Title: Registration and Enrollment Portal for a Vocational Institution
+
+Abstract: A mobile-first portal that manages the complete student entry lifecycle — from application through enrollment to course registration — with role-based access (admin, student), time-gated windows (admission, enrollment, registration), and enforced institutional rules (payment clearance, prerequisites, credit limits).
+
+Scope:
+
+In scope: Programme setup, intake management, application review, enrollment confirmation, course unit management, term management, unit registration, drop/add, registration slip, announcements
+
+Out of scope: Payment processing, results, timetable, attendance, hostel, library (mentioned as integration points)
+
+Key Features:
+
+Role-based screens (student, admin)
+
+Time-gated workflows (window enforcement)
+
+Rule engine (payment, credits, prerequisites)
+
+State machines (application, enrollment, registration)
+
+Document upload for enrollment
+
+Registration slip generation
+
+Technology: React Native (Expo), Node.js/Express (assumed), MySQL
+
+Future Work: Integration with finance subsystem (payment processing), results subsystem (prerequisite checking via GPA), timetable subsystem.
+
+PART 14 — Summary
+You now have:
+
+Full file structure — every file you need
+
+Complete API spec — every endpoint
+
+Database schema — every table
+
+Business rules — every gate
+
+Screen specs — every state and section
+
+Build order — week-by-week
+
+Testing checklist — every rule to verify
+
+Report framing — scope defense
+
+This is a complete Registration and Enrollment Portal — not a status viewer. Every student action is gated. Every admin action controls a window. Every rule is enforced.
+

@@ -1,0 +1,17 @@
+# how to startup the program from your movile devices
+ ensure that your backend it runing 
+    make sure your xampp is started
+    navigate to the backend directory or use this (cd C:/Users/admin/Desktop/VocationalApp/vocational-backend ) and then hit enter key after start the backend server using npm start.
+ after starting the back end open another terminal(command prompt or powershell) then write ipconfig to see the ipv4 ipadress of your device and coppy it.
+ then go to your project folder look for the file named .env and change the ip adress to match what is in the terminal
+    after doing that then start your expo server inside your project folder 
+    in that same window for the command prompt where you ipconfig from and then navigte to your project cd C:/Users/admin/Desktop/VocationalApp
+    and the run npx expo start
+    and then wait for the server to start when the qr code code has then appeard and then scan the qrcode 
+    if your phone can not scan then look for where in the runing server below the qrcode
+    that look like this eg › Metro: exp://10.20.1.17:8081 then use that address exp://10.20.1.17:8081
+
+# when the app has already open in the login screen you will see where you will enter some form data enter the correct data to complete the form 
+    and if you want to test the admin functionality then look closely at the bottom of the login screen then click that link
+    then enter this admin secret key 9305546048067593 ensure that you have entered it correctly
+    " if you want the exact location for that admin secret key the go to backend folder then look for the file named .env
