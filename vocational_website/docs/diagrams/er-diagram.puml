@@ -1,0 +1,311 @@
+@startuml
+title Vocational Portal - Shared ER Diagram
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam backgroundColor #F7FAFC
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #236B68
+  FontColor #173A46
+}
+
+entity USERS {
+  * user_id : INT <<PK>>
+  --
+  student_number : VARCHAR <<UQ>> (nullable)
+  full_name : VARCHAR
+  email : VARCHAR <<UQ>>
+  phone_number : VARCHAR
+  role : ENUM
+}
+
+entity VOCATIONAL_PROGRAMS {
+  * program_id : INT <<PK>>
+  --
+  program_code : VARCHAR
+  program_name : VARCHAR
+  duration_months : INT
+  tuition_fee : DECIMAL
+  is_active : BOOLEAN
+}
+
+entity ACADEMIC_YEARS {
+  * id : INT <<PK>>
+  --
+  name : VARCHAR
+  start_date : DATE
+  end_date : DATE
+  is_active : BOOLEAN
+}
+
+entity INTAKES {
+  * id : INT <<PK>>
+  --
+  academic_year_id : INT <<FK>>
+  name : VARCHAR
+  admission_open_at : DATETIME
+  enrollment_open_at : DATETIME
+  is_active : BOOLEAN
+}
+
+entity PROGRAMME_INTAKES {
+  * id : INT <<PK>>
+  --
+  programme_id : INT <<FK>>
+  intake_id : INT <<FK>>
+  capacity : INT
+  is_open : BOOLEAN
+}
+
+entity APPLICATIONS {
+  * application_id : INT <<PK>>
+  --
+  applicant_id : INT <<FK>>
+  program_id : INT <<FK>>
+  intake_id : INT <<FK>>
+  status : VARCHAR
+  entry_qualification : VARCHAR
+  reviewed_by : INT <<FK>>
+}
+
+entity ENROLLMENTS {
+  * enrollment_id : INT <<PK>>
+  --
+  student_id : INT <<FK>>
+  user_id : INT <<FK>>
+  application_id : INT <<FK>> (nullable)
+  programme_id : INT <<FK>> (nullable)
+  intake_id : INT <<FK>> (nullable)
+  payment_cleared_by : INT <<FK>> (nullable)
+  student_number : VARCHAR <<UQ>>
+  payment_status : ENUM
+}
+
+entity ENROLLMENT_DOCUMENTS {
+  * id : INT <<PK>>
+  --
+  enrollment_id : INT <<FK>>
+  document_type : VARCHAR (unique per enrollment_id)
+  file_uri : MEDIUMTEXT
+}
+
+entity TERMS {
+  * id : INT <<PK>>
+  --
+  academic_year_id : INT <<FK>>
+  name : VARCHAR
+  registration_open_at : DATETIME
+  registration_close_at : DATETIME
+  is_active : BOOLEAN
+}
+
+entity COURSE_UNITS {
+  * id : INT <<PK>>
+  --
+  programme_id : INT <<FK>>
+  code : VARCHAR
+  name : VARCHAR
+  credit_units : INT
+  is_core : BOOLEAN
+}
+
+entity UNIT_TERMS {
+  * id : INT <<PK>>
+  --
+  unit_id : INT <<FK>>
+  term_id : INT <<FK>>
+}
+
+entity UNIT_PREREQUISITES {
+  * id : INT <<PK>>
+  --
+  unit_id : INT <<FK>>
+  prerequisite_unit_id : INT <<FK>>
+}
+
+entity REGISTRATIONS {
+  * id : INT <<PK>>
+  --
+  student_id : INT <<FK>>
+  term_id : INT <<FK>>
+  unit_id : INT <<FK>>
+  status : ENUM
+}
+
+entity STUDENT_GRADES {
+  * grade_id : INT <<PK>>
+  --
+  enrollment_id : INT <<FK>> (UQ)
+  course_unit_id : INT
+  term_id : INT
+  practical_score : DECIMAL
+  theory_score : DECIMAL
+  final_competency_status : ENUM
+}
+
+entity ATTENDANCE_RECORDS {
+  * attendance_id : INT <<PK>>
+  --
+  enrollment_id : INT <<FK>>
+  date : DATE
+  status : ENUM
+}
+
+entity PAYMENTS {
+  * payment_id : INT <<PK>>
+  --
+  user_id : INT <<FK>>
+  application_id : INT <<FK>>
+  amount_paid : DECIMAL
+  payment_method : VARCHAR
+  transaction_reference : VARCHAR <<UQ>>
+  payment_status : ENUM
+}
+
+entity ANNOUNCEMENTS {
+  * id : INT <<PK>>
+  --
+  title : VARCHAR
+  audience : ENUM
+  programme_id : INT <<FK>>
+  created_by : INT <<FK>>
+}
+
+entity STUDENT_ANNOUNCEMENT_READS {
+  * user_id : INT <<PK>>
+  * announcement_id : INT <<PK>>
+  --
+  read_at : TIMESTAMP
+}
+
+entity PASSWORD_RESET_TOKENS {
+  * user_id : INT <<PK>>
+  --
+  token_hash : CHAR
+  code_hash : VARCHAR
+  expires_at : DATETIME
+}
+
+entity AUDIT_LOG {
+  * id : INT <<PK>>
+  --
+  actor_id : INT
+  actor_role : VARCHAR
+  action : VARCHAR
+  entity : VARCHAR
+  entity_id : INT
+}
+
+entity SYSTEM_SETTINGS {
+  * setting_key : VARCHAR <<PK>>
+  --
+  setting_value : TEXT
+}
+
+entity STUDENT_PROFILES {
+  * profile_id : INT <<PK>>
+  --
+  user_id : INT <<FK, UQ>>
+  national_id_passport : VARCHAR <<UQ>>
+  date_of_birth : DATE
+  address : TEXT
+}
+
+entity SUBMITTED_DOCUMENTS {
+  * document_id : INT <<PK>>
+  --
+  application_id : INT <<FK>>
+  document_type : VARCHAR
+  file_path : VARCHAR
+  verification_status : ENUM
+}
+
+entity PROGRAMS {
+  * id : INT <<PK>>
+  --
+  name : VARCHAR
+  code : VARCHAR
+  duration : VARCHAR
+  fee : VARCHAR
+  is_published : BOOLEAN
+}
+
+entity PROGRAM_COURSES {
+  * course_id : INT <<PK>>
+  --
+  program_id : INT <<FK>>
+  course_code : VARCHAR
+  course_name : VARCHAR
+}
+
+entity COURSE_SCHEDULES {
+  * schedule_id : INT <<PK>>
+  --
+  course_id : INT <<FK>>
+  instructor_id : INT <<FK>>
+  days_of_week : VARCHAR
+  start_time : TIME
+  end_time : TIME
+}
+
+USERS ||--o{ APPLICATIONS : submits
+VOCATIONAL_PROGRAMS ||--o{ APPLICATIONS : applied for
+INTAKES o|--o{ APPLICATIONS : receives
+USERS o|--o{ APPLICATIONS : reviews
+
+USERS ||--o{ ENROLLMENTS : student
+USERS ||--o{ ENROLLMENTS : account
+APPLICATIONS o|--o{ ENROLLMENTS : leads to
+VOCATIONAL_PROGRAMS o|--o{ ENROLLMENTS : programme
+INTAKES o|--o{ ENROLLMENTS : intake
+USERS o|--o{ ENROLLMENTS : clears payment
+ENROLLMENTS ||--o{ ENROLLMENT_DOCUMENTS : has
+
+ACADEMIC_YEARS ||--o{ INTAKES : contains
+ACADEMIC_YEARS ||--o{ TERMS : contains
+VOCATIONAL_PROGRAMS ||--o{ PROGRAMME_INTAKES : offered in
+INTAKES ||--o{ PROGRAMME_INTAKES : offers
+VOCATIONAL_PROGRAMS ||--o{ COURSE_UNITS : defines
+COURSE_UNITS ||--o{ UNIT_TERMS : assigned by
+TERMS ||--o{ UNIT_TERMS : offers
+COURSE_UNITS ||--o{ UNIT_PREREQUISITES : requires
+COURSE_UNITS ||--o{ UNIT_PREREQUISITES : prerequisite for
+
+USERS ||--o{ REGISTRATIONS : makes
+TERMS ||--o{ REGISTRATIONS : records
+COURSE_UNITS ||--o{ REGISTRATIONS : selects
+ENROLLMENTS ||--o| STUDENT_GRADES : earns (schema unique enrollment_id)
+COURSE_UNITS ||--o{ STUDENT_GRADES : assessed in
+TERMS ||--o{ STUDENT_GRADES : recorded for
+ENROLLMENTS ||--o{ ATTENDANCE_RECORDS : attends
+
+USERS ||--o{ PAYMENTS : makes
+APPLICATIONS o|--o{ PAYMENTS : billed against
+VOCATIONAL_PROGRAMS o|--o{ ANNOUNCEMENTS : targets
+USERS o|--o{ ANNOUNCEMENTS : publishes
+USERS ||--o{ STUDENT_ANNOUNCEMENT_READS : reads
+ANNOUNCEMENTS ||--o{ STUDENT_ANNOUNCEMENT_READS : read by
+USERS ||--o| PASSWORD_RESET_TOKENS : reset token
+USERS o|--o{ AUDIT_LOG : performs
+USERS ||--o| STUDENT_PROFILES : has profile
+APPLICATIONS ||--o{ SUBMITTED_DOCUMENTS : includes
+
+PROGRAMS ||--o{ PROGRAM_COURSES : legacy courses
+PROGRAM_COURSES ||--o{ COURSE_SCHEDULES : scheduled as
+USERS ||--o{ COURSE_SCHEDULES : instructs
+COURSE_SCHEDULES o|--o{ ENROLLMENTS : optional schedule
+
+note bottom
+  One shared conceptual model for the website and mobile app.
+  PROGRAMS / PROGRAM_COURSES / COURSE_SCHEDULES and STUDENT_PROFILES /
+  SUBMITTED_DOCUMENTS are compatibility tables retained in the database.
+  The website-only programme-interest and email-delivery tables are excluded.
+  PASSWORD_RESET_TOKENS, STUDENT_ANNOUNCEMENT_READS and AUDIT_LOG.actor_id
+  have logical user links but no declared foreign-key constraints.
+  course_unit_id and term_id on STUDENT_GRADES are logical references added
+  by the website feature schema; the shared migration does not declare FKs.
+  The exported schema makes STUDENT_GRADES.enrollment_id unique, so it allows
+  at most one grade record per enrollment.
+end note
+@enduml

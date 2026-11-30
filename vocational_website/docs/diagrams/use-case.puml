@@ -1,0 +1,77 @@
+@startuml
+title Vocational Portal - Shared Use Case Diagram
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #F7FAFC
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #236B68
+  FontColor #173A46
+}
+skinparam rectangle {
+  BorderColor #173A46
+  FontColor #173A46
+}
+
+actor Visitor
+actor "Applicant / Student" as Student
+actor Administrator as Admin
+actor "Email service" as Mail
+
+rectangle "Vocational Institution System\nWebsite + Mobile App (shared portal and database)" {
+  usecase "Browse programme catalogue" as UC_Browse
+  usecase "Sign in / recover account" as UC_Auth
+  usecase "Submit programme application" as UC_Apply
+  usecase "Track application and enrollment" as UC_Status
+  usecase "Submit enrollment documents" as UC_Documents
+  usecase "View dashboard and academic details" as UC_Dashboard
+  usecase "View programme fees and clearance" as UC_Fees
+  usecase "Register course units" as UC_Register
+  usecase "View registered units / registration slip" as UC_Units
+  usecase "Manage student profile" as UC_Profile
+  usecase "Read announcements" as UC_ReadAnnouncements
+
+  usecase "Manage student accounts" as UC_Accounts
+  usecase "Manage programmes" as UC_Programmes
+  usecase "Manage academic years, intakes and terms" as UC_Calendar
+  usecase "Review applications" as UC_Review
+  usecase "Confirm enrollment and update fee clearance" as UC_Confirm
+  usecase "Manage course units and term assignments" as UC_Curriculum
+  usecase "Review student registrations" as UC_ReviewRegistration
+  usecase "Publish announcements" as UC_Publish
+  usecase "Send password reset email" as UC_Email
+}
+
+Visitor --> UC_Browse
+Student --> UC_Browse
+Student --> UC_Auth
+Student --> UC_Apply
+Student --> UC_Status
+Student --> UC_Documents
+Student --> UC_Dashboard
+Student --> UC_Fees
+Student --> UC_Register
+Student --> UC_Units
+Student --> UC_Profile
+Student --> UC_ReadAnnouncements
+
+Admin --> UC_Auth
+Admin --> UC_Accounts
+Admin --> UC_Programmes
+Admin --> UC_Calendar
+Admin --> UC_Review
+Admin --> UC_Confirm
+Admin --> UC_Curriculum
+Admin --> UC_ReviewRegistration
+Admin --> UC_Publish
+
+Mail --> UC_Email
+UC_Auth ..> UC_Email : reset request
+
+note bottom of UC_Register
+  Registration requires confirmed enrollment,
+  tuition clearance and an open term window.
+end note
+@enduml

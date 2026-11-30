@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="max-width:100%;height:auto;display:block" viewBox="0 0 2520 2180" role="img">
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#173A46" flood-opacity=".10"/></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#78929A"/></marker><marker id="one" markerWidth="10" markerHeight="12" refX="2" refY="6" orient="auto-start-reverse"><path d="M2 1V11" stroke="#718B92" stroke-width="1.5"/></marker><marker id="many" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 1L9 6M0 11L9 6M0 6H9" fill="none" stroke="#718B92" stroke-width="1.5"/></marker><marker id="optionalOne" viewBox="0 0 10 12" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto"><circle cx="2" cy="6" r="2.2" fill="#F7FAFC" stroke="#718B92" stroke-width="1.2"/><path d="M8 1V11" stroke="#718B92" stroke-width="1.5"/></marker></defs>
+<rect width="2520" height="2180" fill="#F7FAFC"/>
+<text x="70" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#173A46">Vocational Portal - Shared ER Diagram</text>
+<text x="70" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#617780">Common MySQL data model for the website and mobile app - core, academic, communication and compatibility entities</text>
+<rect x="80" y="145" width="540" height="38" rx="10" fill="#EAF3F2"/>
+<text x="350.0" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#173A46">PEOPLE &amp; ADMISSIONS</text>
+<rect x="690" y="145" width="540" height="38" rx="10" fill="#EAF3F2"/>
+<text x="960.0" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#173A46">ACADEMIC CATALOGUE</text>
+<rect x="1300" y="145" width="540" height="38" rx="10" fill="#EEF2F7"/>
+<text x="1570.0" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#173A46">REGISTRATION &amp; LEGACY</text>
+<rect x="1910" y="145" width="540" height="38" rx="10" fill="#FFF4E1"/>
+<text x="2180.0" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#173A46">COMMUNICATION &amp; SUPPORT</text>
+<path d="M350.0 406 C350.0 406, 350.0 463, 350.0 463" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M690 308.0 C665.5 308.0, 644.5 561.0, 620 561.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M690 1067.0 C665.5 1067.0, 644.5 561.0, 620 561.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M350.0 406 C350.0 406, 350.0 716, 350.0 716" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M350.0 659 C350.0 659, 350.0 716, 350.0 716" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M690 308.0 C665.5 308.0, 644.5 814.0, 620 814.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M690 1067.0 C665.5 1067.0, 644.5 814.0, 620 814.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M350.0 912 C350.0 912, 350.0 969, 350.0 969" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M350.0 406 C350.0 406, 350.0 1222, 350.0 1222" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M350.0 659 C350.0 659, 350.0 1222, 350.0 1222" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M350.0 406 C350.0 406, 350.0 1475, 350.0 1475" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M350.0 406 C350.0 406, 350.0 1728, 350.0 1728" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M960.0 912 C960.0 912, 960.0 969, 960.0 969" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M960.0 912 C960.0 912, 960.0 1222, 960.0 1222" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M960.0 406 C960.0 406, 960.0 463, 960.0 463" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M960.0 969 C960.0 969, 960.0 659, 960.0 659" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M960.0 406 C960.0 406, 960.0 1475, 960.0 1475" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M960.0 1671 C960.0 1671, 960.0 1728, 960.0 1728" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M960.0 1418 C960.0 1418, 960.0 1728, 960.0 1728" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M620 308.0 C858.0 308.0, 1062.0 308.0, 1300 308.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M960.0 1222 C1173.5 1222, 1356.5 406, 1570.0 406" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M960.0 1475 C1173.5 1475, 1356.5 406, 1570.0 406" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M620 814.0 C858.0 814.0, 1062.0 561.0, 1300 561.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#optionalOne)"/>
+<path d="M960.0 1475 C1173.5 1475, 1356.5 659, 1570.0 659" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M960.0 1222 C1173.5 1222, 1356.5 659, 1570.0 659" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M620 814.0 C858.0 814.0, 1062.0 814.0, 1300 814.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M1230 1573.0 C1254.5 1573.0, 1275.5 1067.0, 1300 1067.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M1230 1573.0 C1254.5 1573.0, 1275.5 1067.0, 1300 1067.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M1570.0 1671 C1570.0 1671, 1570.0 1728, 1570.0 1728" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M1570.0 1728 C1570.0 1728, 1570.0 1418, 1570.0 1418" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M620 308.0 C858.0 308.0, 1062.0 1320.0, 1300 1320.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M1300 1320.0 C1062.0 1320.0, 858.0 814.0, 620 814.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M1230 308.0 C1468.0 308.0, 1672.0 308.0, 1910 308.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M620 308.0 C1071.5 308.0, 1458.5 308.0, 1910 308.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M620 308.0 C1071.5 308.0, 1458.5 561.0, 1910 561.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M2180.0 406 C2180.0 406, 2180.0 463, 2180.0 463" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M620 308.0 C1071.5 308.0, 1458.5 814.0, 1910 814.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M620 561.0 C1071.5 561.0, 1458.5 1320.0, 1910 1320.0" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M350.0 406 C350.0 406, 350.0 463, 350.0 463" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<path d="M350.0 406 C350.0 406, 350.0 716, 350.0 716" fill="none" stroke="#9CB2B8" stroke-width="1.35" opacity=".62" marker-start="url(#one)" marker-end="url(#many)"/>
+<g filter="url(#shadow)"><rect x="80" y="210" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M92 210 H608 Q620 210 620 222 V258 H80 V222 Q80 210 92 210" fill="#236B68"/></g>
+<text x="98" y="241" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">USERS</text>
+<text x="98" y="282" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK user_id</text>
+<text x="98" y="304" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ student_number (nullable)</text>
+<text x="98" y="326" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">full_name, email (UQ)</text>
+<text x="98" y="348" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">phone_number, role</text>
+<text x="98" y="370" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">password_hash, password_salt</text>
+<g filter="url(#shadow)"><rect x="80" y="463" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M92 463 H608 Q620 463 620 475 V511 H80 V475 Q80 463 92 463" fill="#236B68"/></g>
+<text x="98" y="494" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">APPLICATIONS</text>
+<text x="98" y="535" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK application_id</text>
+<text x="98" y="557" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK applicant_id - USERS</text>
+<text x="98" y="579" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK program_id - VOCATIONAL_PROGRAMS</text>
+<text x="98" y="601" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK intake_id - INTAKES (optional)</text>
+<text x="98" y="623" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK reviewed_by - USERS (optional)</text>
+<text x="98" y="645" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">status, submitted_at</text>
+<g filter="url(#shadow)"><rect x="80" y="716" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M92 716 H608 Q620 716 620 728 V764 H80 V728 Q80 716 92 716" fill="#236B68"/></g>
+<text x="98" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">ENROLLMENTS</text>
+<text x="98" y="788" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK enrollment_id</text>
+<text x="98" y="810" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK student_id, user_id - USERS</text>
+<text x="98" y="832" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK application_id - APPLICATIONS (optional)</text>
+<text x="98" y="854" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK programme_id - VOCATIONAL_PROGRAMS (optional)</text>
+<text x="98" y="876" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK intake_id - INTAKES (optional)</text>
+<text x="98" y="898" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">payment_status; clearer -> USERS (optional); student_number (UQ)</text>
+<g filter="url(#shadow)"><rect x="80" y="969" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M92 969 H608 Q620 969 620 981 V1017 H80 V981 Q80 969 92 969" fill="#236B68"/></g>
+<text x="98" y="1000" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">ENROLLMENT_DOCUMENTS</text>
+<text x="98" y="1041" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="98" y="1063" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK enrollment_id - ENROLLMENTS</text>
+<text x="98" y="1085" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">document_type (UQ per enrollment), file_uri</text>
+<g filter="url(#shadow)"><rect x="80" y="1222" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M92 1222 H608 Q620 1222 620 1234 V1270 H80 V1234 Q80 1222 92 1222" fill="#236B68"/></g>
+<text x="98" y="1253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">PAYMENTS</text>
+<text x="98" y="1294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK payment_id</text>
+<text x="98" y="1316" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK user_id - USERS</text>
+<text x="98" y="1338" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK application_id - APPLICATIONS (optional)</text>
+<text x="98" y="1360" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">amount_paid, transaction_reference (UQ)</text>
+<text x="98" y="1382" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">payment_method, payment_status</text>
+<g filter="url(#shadow)"><rect x="80" y="1475" width="540" height="196" rx="12" fill="#FFF9EF" stroke="#C68B28" stroke-width="2"/><path d="M92 1475 H608 Q620 1475 620 1487 V1523 H80 V1487 Q80 1475 92 1475" fill="#C68B28"/></g>
+<text x="98" y="1506" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">STUDENT_PROFILES - legacy</text>
+<text x="98" y="1547" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK profile_id</text>
+<text x="98" y="1569" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK user_id - USERS (UQ)</text>
+<text x="98" y="1591" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">date_of_birth, gender</text>
+<text x="98" y="1613" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">national_id_passport (UQ), address</text>
+<g filter="url(#shadow)"><rect x="80" y="1728" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M92 1728 H608 Q620 1728 620 1740 V1776 H80 V1740 Q80 1728 92 1728" fill="#236B68"/></g>
+<text x="98" y="1759" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">PASSWORD_RESET_TOKENS</text>
+<text x="98" y="1800" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK user_id (logical link to USERS)</text>
+<text x="98" y="1822" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">token_hash, code_hash</text>
+<text x="98" y="1844" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">code_attempts, expires_at</text>
+<g filter="url(#shadow)"><rect x="690" y="210" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M702 210 H1218 Q1230 210 1230 222 V258 H690 V222 Q690 210 702 210" fill="#236B68"/></g>
+<text x="708" y="241" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">VOCATIONAL_PROGRAMS</text>
+<text x="708" y="282" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK program_id</text>
+<text x="708" y="304" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ program_code</text>
+<text x="708" y="326" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">program_name, category</text>
+<text x="708" y="348" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">duration_months, tuition_fee</text>
+<text x="708" y="370" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">is_active, display_order</text>
+<g filter="url(#shadow)"><rect x="690" y="463" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M702 463 H1218 Q1230 463 1230 475 V511 H690 V475 Q690 463 702 463" fill="#236B68"/></g>
+<text x="708" y="494" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">PROGRAMME_INTAKES</text>
+<text x="708" y="535" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="708" y="557" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK programme_id - VOCATIONAL_PROGRAMS</text>
+<text x="708" y="579" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK intake_id - INTAKES</text>
+<text x="708" y="601" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ (programme_id, intake_id)</text>
+<text x="708" y="623" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">capacity, is_open</text>
+<g filter="url(#shadow)"><rect x="690" y="716" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M702 716 H1218 Q1230 716 1230 728 V764 H690 V728 Q690 716 702 716" fill="#236B68"/></g>
+<text x="708" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">ACADEMIC_YEARS</text>
+<text x="708" y="788" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="708" y="810" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ name</text>
+<text x="708" y="832" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">start_date, end_date</text>
+<text x="708" y="854" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">is_active</text>
+<g filter="url(#shadow)"><rect x="690" y="969" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M702 969 H1218 Q1230 969 1230 981 V1017 H690 V981 Q690 969 702 969" fill="#236B68"/></g>
+<text x="708" y="1000" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">INTAKES</text>
+<text x="708" y="1041" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="708" y="1063" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK academic_year_id - ACADEMIC_YEARS</text>
+<text x="708" y="1085" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">name, is_active</text>
+<text x="708" y="1107" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">admission and enrollment windows</text>
+<g filter="url(#shadow)"><rect x="690" y="1222" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M702 1222 H1218 Q1230 1222 1230 1234 V1270 H690 V1234 Q690 1222 702 1222" fill="#236B68"/></g>
+<text x="708" y="1253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">TERMS</text>
+<text x="708" y="1294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="708" y="1316" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK academic_year_id - ACADEMIC_YEARS</text>
+<text x="708" y="1338" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">name, is_active</text>
+<text x="708" y="1360" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">registration window, credit limits</text>
+<g filter="url(#shadow)"><rect x="690" y="1475" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M702 1475 H1218 Q1230 1475 1230 1487 V1523 H690 V1487 Q690 1475 702 1475" fill="#236B68"/></g>
+<text x="708" y="1506" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">COURSE_UNITS</text>
+<text x="708" y="1547" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="708" y="1569" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK programme_id - VOCATIONAL_PROGRAMS</text>
+<text x="708" y="1591" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ (programme_id, code)</text>
+<text x="708" y="1613" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">code, name, credit_units</text>
+<text x="708" y="1635" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">is_core</text>
+<g filter="url(#shadow)"><rect x="690" y="1728" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M702 1728 H1218 Q1230 1728 1230 1740 V1776 H690 V1740 Q690 1728 702 1728" fill="#236B68"/></g>
+<text x="708" y="1759" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">UNIT_TERMS</text>
+<text x="708" y="1800" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="708" y="1822" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK unit_id - COURSE_UNITS</text>
+<text x="708" y="1844" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK term_id - TERMS</text>
+<text x="708" y="1866" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ (unit_id, term_id)</text>
+<g filter="url(#shadow)"><rect x="1300" y="210" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M1312 210 H1828 Q1840 210 1840 222 V258 H1300 V222 Q1300 210 1312 210" fill="#236B68"/></g>
+<text x="1318" y="241" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">REGISTRATIONS</text>
+<text x="1318" y="282" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="1318" y="304" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK student_id - USERS</text>
+<text x="1318" y="326" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK term_id - TERMS</text>
+<text x="1318" y="348" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK unit_id - COURSE_UNITS</text>
+<text x="1318" y="370" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ (student_id, term_id, unit_id)</text>
+<text x="1318" y="392" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">status, registered_at</text>
+<g filter="url(#shadow)"><rect x="1300" y="463" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M1312 463 H1828 Q1840 463 1840 475 V511 H1300 V475 Q1300 463 1312 463" fill="#236B68"/></g>
+<text x="1318" y="494" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">STUDENT_GRADES</text>
+<text x="1318" y="535" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK grade_id</text>
+<text x="1318" y="557" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK enrollment_id - ENROLLMENTS (UQ)</text>
+<text x="1318" y="579" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">course_unit_id*, term_id*</text>
+<text x="1318" y="601" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">practical_score, theory_score</text>
+<text x="1318" y="623" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">final_competency_status</text>
+<g filter="url(#shadow)"><rect x="1300" y="716" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M1312 716 H1828 Q1840 716 1840 728 V764 H1300 V728 Q1300 716 1312 716" fill="#236B68"/></g>
+<text x="1318" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">ATTENDANCE_RECORDS</text>
+<text x="1318" y="788" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK attendance_id</text>
+<text x="1318" y="810" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK enrollment_id - ENROLLMENTS</text>
+<text x="1318" y="832" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ (enrollment_id, date)</text>
+<text x="1318" y="854" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">date, status</text>
+<g filter="url(#shadow)"><rect x="1300" y="969" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M1312 969 H1828 Q1840 969 1840 981 V1017 H1300 V981 Q1300 969 1312 969" fill="#236B68"/></g>
+<text x="1318" y="1000" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">UNIT_PREREQUISITES</text>
+<text x="1318" y="1041" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="1318" y="1063" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK unit_id - COURSE_UNITS</text>
+<text x="1318" y="1085" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK prerequisite_unit_id - COURSE_UNITS</text>
+<text x="1318" y="1107" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ (unit_id, prerequisite_unit_id)</text>
+<g filter="url(#shadow)"><rect x="1300" y="1222" width="540" height="196" rx="12" fill="#FFF9EF" stroke="#C68B28" stroke-width="2"/><path d="M1312 1222 H1828 Q1840 1222 1840 1234 V1270 H1300 V1234 Q1300 1222 1312 1222" fill="#C68B28"/></g>
+<text x="1318" y="1253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">COURSE_SCHEDULES - legacy</text>
+<text x="1318" y="1294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK schedule_id</text>
+<text x="1318" y="1316" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK course_id - PROGRAM_COURSES</text>
+<text x="1318" y="1338" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK instructor_id - USERS</text>
+<text x="1318" y="1360" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">days_of_week, location</text>
+<text x="1318" y="1382" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">start_time, end_time</text>
+<g filter="url(#shadow)"><rect x="1300" y="1475" width="540" height="196" rx="12" fill="#FFF9EF" stroke="#C68B28" stroke-width="2"/><path d="M1312 1475 H1828 Q1840 1475 1840 1487 V1523 H1300 V1487 Q1300 1475 1312 1475" fill="#C68B28"/></g>
+<text x="1318" y="1506" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">PROGRAMS - legacy</text>
+<text x="1318" y="1547" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="1318" y="1569" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ code</text>
+<text x="1318" y="1591" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">name, category</text>
+<text x="1318" y="1613" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">duration, fee, is_published</text>
+<g filter="url(#shadow)"><rect x="1300" y="1728" width="540" height="196" rx="12" fill="#FFF9EF" stroke="#C68B28" stroke-width="2"/><path d="M1312 1728 H1828 Q1840 1728 1840 1740 V1776 H1300 V1740 Q1300 1728 1312 1728" fill="#C68B28"/></g>
+<text x="1318" y="1759" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">PROGRAM_COURSES - legacy</text>
+<text x="1318" y="1800" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK course_id</text>
+<text x="1318" y="1822" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK program_id - PROGRAMS</text>
+<text x="1318" y="1844" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">UQ course_code</text>
+<text x="1318" y="1866" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">course_name, practical_hours, theory_hours</text>
+<g filter="url(#shadow)"><rect x="1910" y="210" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M1922 210 H2438 Q2450 210 2450 222 V258 H1910 V222 Q1910 210 1922 210" fill="#236B68"/></g>
+<text x="1928" y="241" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">ANNOUNCEMENTS</text>
+<text x="1928" y="282" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="1928" y="304" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK programme_id - VOCATIONAL_PROGRAMS (optional)</text>
+<text x="1928" y="326" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK created_by - USERS (optional)</text>
+<text x="1928" y="348" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">title, body, audience, created_at</text>
+<g filter="url(#shadow)"><rect x="1910" y="463" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M1922 463 H2438 Q2450 463 2450 475 V511 H1910 V475 Q1910 463 1922 463" fill="#236B68"/></g>
+<text x="1928" y="494" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">STUDENT_ANNOUNCEMENT_READS</text>
+<text x="1928" y="535" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK user_id (logical link to USERS)</text>
+<text x="1928" y="557" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK announcement_id (logical link)</text>
+<text x="1928" y="579" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">read_at</text>
+<g filter="url(#shadow)"><rect x="1910" y="716" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M1922 716 H2438 Q2450 716 2450 728 V764 H1910 V728 Q1910 716 1922 716" fill="#236B68"/></g>
+<text x="1928" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">AUDIT_LOG</text>
+<text x="1928" y="788" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK id</text>
+<text x="1928" y="810" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">actor_id (logical link to USERS)</text>
+<text x="1928" y="832" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">actor_role, action, entity</text>
+<text x="1928" y="854" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">entity_id, details, created_at</text>
+<g filter="url(#shadow)"><rect x="1910" y="969" width="540" height="196" rx="12" fill="#FFFFFF" stroke="#236B68" stroke-width="2"/><path d="M1922 969 H2438 Q2450 969 2450 981 V1017 H1910 V981 Q1910 969 1922 969" fill="#236B68"/></g>
+<text x="1928" y="1000" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">SYSTEM_SETTINGS</text>
+<text x="1928" y="1041" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK setting_key</text>
+<text x="1928" y="1063" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">setting_value</text>
+<g filter="url(#shadow)"><rect x="1910" y="1222" width="540" height="196" rx="12" fill="#FFF9EF" stroke="#C68B28" stroke-width="2"/><path d="M1922 1222 H2438 Q2450 1222 2450 1234 V1270 H1910 V1234 Q1910 1222 1922 1222" fill="#C68B28"/></g>
+<text x="1928" y="1253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">SUBMITTED_DOCUMENTS - legacy</text>
+<text x="1928" y="1294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#875B16">PK document_id</text>
+<text x="1928" y="1316" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#294550">FK application_id - APPLICATIONS</text>
+<text x="1928" y="1338" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">document_type, file_path</text>
+<text x="1928" y="1360" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">verification_status</text>
+<rect x="80" y="2010" width="2370" height="120" rx="14" fill="#EEF4F5" stroke="#D7E3E6"/>
+<text x="105" y="2040" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#173A46">RELATIONSHIP KEY</text>
+<text x="105" y="2065" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">Single bar = one; crow foot = many. 0..1 = optional relationship. PK = primary key; FK = foreign key; UQ = unique key.</text>
+<text x="105" y="2090" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">STUDENT_GRADES.enrollment_id is unique in the export (maximum one grade row per enrollment); course_unit_id and term_id are logical links.</text>
+<text x="105" y="2115" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#294550">The same shared model is shown for both clients. Website-only email-delivery and programme-interest tables are excluded; pale gold cards are compatibility / legacy tables.</text>
+</svg>
